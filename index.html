@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Autocivismo — Vida, Autonomia e Comunidade. Autónomo na preparação, civil na conduta: cuidar de si para fortalecer a comunidade e honrar a liberdade.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='30' fill='%232f5d33'/%3E%3Cpath d='M50 62 L50 92 M50 78 L34 92 M50 78 L66 92' stroke='%237a4a21' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<title>Autocivismo — Vida · Autonomia · Comunidade</title>
+<style>
+  :root{
+    --bg:#eef3e9;
+    --bg-soft:#e2ecd9;
+    --card:#ffffff;
+    --ink:#1c2a1e;
+    --muted:#43543f;
+    --green:#2f5d33;
+    --green-deep:#1e4023;
+    --green-ink:#ffffff;
+    --terra:#b4502a;
+    --terra-dark:#8f3c1f;
+    --sun:#e9a820;
+    --line:#c3d2b8;
+    --focus:#0b5cad;
+    --error:#a61c1c;
+    --ok:#1e6b34;
+    --shadow:0 10px 30px rgba(30,64,35,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121a13;
+      --bg-soft:#1a261b;
+      --card:#1d2a1f;
+      --ink:#eef5ea;
+      --muted:#c2d2ba;
+      --green:#7fb069;
+      --green-deep:#0f2413;
+      --green-ink:#10240f;
+      --terra:#e07a4e;
+      --terra-dark:#f09a72;
+      --sun:#f2bc45;
+      --line:#38503a;
+      --focus:#8ec5ff;
+      --error:#ff9a9a;
+      --ok:#8fd694;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:196px}
+  @media (min-width:760px){ html{scroll-padding-top:96px} }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:20px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5em}
+  h1{font-size:clamp(2.6rem,9vw,4.6rem);letter-spacing:.01em}
+  h2{font-size:clamp(1.9rem,6vw,2.7rem)}
+  h3{font-size:1.35rem}
+  p{margin:0 0 1em}
+  a{color:var(--terra-dark);font-weight:700}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label.choice:focus-within{
+    outline:4px solid var(--focus);outline-offset:3px;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Navegação */
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:var(--green-deep);color:#fff;
+    box-shadow:0 2px 14px rgba(0,0,0,.25);
+  }
+  @media (prefers-color-scheme: dark){ header.top{background:#0c1d0f} }
+  .top-inner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 0}
+  .brand{
+    display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;
+    font-family:Georgia,serif;font-size:1.45rem;font-weight:700;min-height:48px;margin-right:auto;
+  }
+  .brand svg{flex:0 0 auto}
+  nav.main{display:flex;flex-wrap:wrap;gap:4px}
+  nav.main a{
+    color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;
+    padding:12px 14px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center;
+  }
+  nav.main a:hover{background:rgba(255,255,255,.16)}
+  nav.main a.cta{background:var(--sun);color:#231a00}
+  nav.main a.cta:hover{background:#f5c34d}
+
+  /* Hero */
+  .hero{padding:44px 0 10px}
+  .palavras{
+    display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none;
+    font-weight:800;font-size:1.1rem;
+  }
+  .palavras li{
+    background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 20px;
+  }
+  .palavras li:nth-child(1){border-color:var(--green)}
+  .palavras li:nth-child(2){border-color:var(--sun)}
+  .palavras li:nth-child(3){border-color:var(--terra)}
+  .lema{
+    font-family:Georgia,serif;font-size:clamp(1.35rem,4.5vw,1.8rem);line-height:1.4;
+    max-width:34ch;margin-bottom:.8em;
+  }
+  .hero p.lead{max-width:62ch;font-size:1.12em;color:var(--muted)}
+  .hero-botoes{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:64px;padding:16px 30px;border-radius:16px;border:3px solid transparent;
+    font:inherit;font-weight:800;font-size:1.12rem;text-decoration:none;cursor:pointer;
+    transition:transform .12s ease,background .12s ease;
+  }
+  .btn:active{transform:translateY(2px)}
+  .btn-verde{background:var(--green);color:var(--green-ink)}
+  .btn-verde:hover{filter:brightness(1.08)}
+  .btn-terra{background:var(--terra);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-terra{color:#2a1408} }
+  .btn-terra:hover{filter:brightness(1.08)}
+  .btn-claro{background:var(--card);color:var(--ink);border-color:var(--green)}
+  .btn-claro:hover{background:var(--bg-soft)}
+  figure.cena{margin:0 0 8px}
+  figure.cena svg{width:100%;height:auto;display:block;border-radius:var(--radius);box-shadow:var(--shadow)}
+  figure.cena figcaption{color:var(--muted);font-size:1rem;margin-top:10px;text-align:center}
+
+  section{padding:52px 0 8px}
+  .intro{max-width:66ch;color:var(--muted);font-size:1.08em}
+  .destaque{
+    background:var(--green-deep);color:#f2f7ee;border-radius:var(--radius);
+    padding:34px 30px;box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){ .destaque{background:#17301b} }
+  .destaque h2{color:#fff}
+  .destaque p{max-width:64ch}
+  .destaque strong{color:var(--sun)}
+
+  .grelha{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+  @media (min-width:700px){ .grelha{grid-template-columns:1fr 1fr} }
+  @media (min-width:1020px){ .grelha.tres{grid-template-columns:1fr 1fr 1fr} }
+  .cartao{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;box-shadow:var(--shadow);
+  }
+  .cartao p:last-child{margin-bottom:0}
+  .cartao .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--green-ink);
+    font-family:Georgia,serif;font-size:1.5rem;font-weight:700;margin-bottom:14px;
+  }
+  .cartao.terra .num{background:var(--terra);color:#fff}
+  @media (prefers-color-scheme: dark){ .cartao.terra .num{color:#2a1408} }
+  .cartao.sol .num{background:var(--sun);color:#231a00}
+  ul.simples{margin:0;padding-left:1.3em}
+  ul.simples li{margin-bottom:.55em}
+  ul.simples li:last-child{margin-bottom:0}
+
+  .aviso{
+    background:var(--card);border:3px solid var(--sun);border-radius:var(--radius);
+    padding:24px 26px;margin-top:22px;
+  }
+  .aviso p:last-child{margin-bottom:0}
+
+  /* Formulário */
+  .form-caixa{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:30px 24px;margin-top:26px;
+  }
+  @media (min-width:700px){ .form-caixa{padding:38px 40px} }
+  .campo{margin-bottom:28px}
+  label.titulo{display:block;font-weight:800;font-size:1.15rem;margin-bottom:8px}
+  .ajuda{color:var(--muted);font-size:1rem;margin:0 0 10px}
+  input[type="text"],textarea{
+    width:100%;font:inherit;color:var(--ink);background:var(--bg);
+    border:3px solid var(--line);border-radius:14px;padding:16px 18px;min-height:64px;
+  }
+  textarea{min-height:180px;resize:vertical;line-height:1.55}
+  input[type="text"]:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 4px var(--focus)}
+  fieldset{border:0;margin:0 0 28px;padding:0}
+  legend{font-weight:800;font-size:1.15rem;margin-bottom:8px;padding:0}
+  .escolhas{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:700px){ .escolhas{grid-template-columns:1fr 1fr} }
+  label.choice{
+    display:flex;align-items:center;gap:14px;cursor:pointer;
+    background:var(--bg);border:3px solid var(--line);border-radius:16px;
+    padding:18px 20px;min-height:72px;font-weight:700;font-size:1.08rem;
+  }
+  label.choice input{width:30px;height:30px;flex:0 0 auto;accent-color:var(--green)}
+  label.choice:has(input:checked){border-color:var(--green);background:var(--bg-soft)}
+  label.consent{
+    display:flex;gap:14px;align-items:flex-start;cursor:pointer;
+    background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:20px;
+    font-size:1.05rem;
+  }
+  label.consent input{width:30px;height:30px;flex:0 0 auto;margin-top:4px;accent-color:var(--green)}
+  label.consent:has(input:checked){border-color:var(--green);background:var(--bg-soft)}
+  .form-botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+  .form-botoes .btn{flex:1 1 260px}
+  .estado{margin-top:20px;font-weight:700;min-height:1.6em}
+  .estado.erro{color:var(--error)}
+  .estado.ok{color:var(--ok)}
+  .nota-form{color:var(--muted);font-size:1rem;margin-top:14px}
+  .copia-manual{margin-top:18px}
+  .copia-manual textarea{min-height:220px;font-size:1rem}
+
+  footer{
+    margin-top:64px;background:var(--green-deep);color:#e8f1e2;padding:44px 0 52px;
+  }
+  @media (prefers-color-scheme: dark){ footer{background:#0c1d0f} }
+  footer a{color:var(--sun)}
+  footer .lema-pe{font-family:Georgia,serif;font-size:1.3rem;line-height:1.45;max-width:38ch;color:#fff}
+  footer p{max-width:64ch}
+  .pe-links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+  .pe-links a{
+    display:inline-flex;align-items:center;min-height:56px;padding:12px 22px;
+    border:2px solid rgba(255,255,255,.45);border-radius:14px;text-decoration:none;color:#fff;
+  }
+  .pe-links a:hover{background:rgba(255,255,255,.14)}
+  .pe-fim{color:#b9cdb2;font-size:1rem;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#inicio" aria-label="Autocivismo — início">
+      <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="30" fill="#7fb069"/><path d="M50 60 L50 94 M50 78 L32 94 M50 78 L68 94" stroke="#e9a820" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
+      Autocivismo
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#o-que-e">O que é</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#desafio">Desafio</a>
+      <a class="cta" href="#contacto">Falar connosco</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <ul class="palavras" aria-label="Três palavras do Autocivismo">
+      <li>Vida</li>
+      <li>Autonomia</li>
+      <li>Comunidade</li>
+    </ul>
+    <h1>Autocivismo</h1>
+    <p class="lema">Autónomo na preparação, civil na conduta: cuidar de si para fortalecer a comunidade e honrar a liberdade.</p>
+    <p class="lead">Uma filosofia de vida nascida em Portugal. Prepara cada pessoa e cada família para cuidar de si — e, ao mesmo tempo, cuidar dos vizinhos. Sem medo, sem pânico e sem deixar ninguém para trás.</p>
+    <div class="hero-botoes">
+      <a class="btn btn-verde" href="#contacto">Pedir informações</a>
+      <a class="btn btn-claro" href="#o-que-e">Conhecer a ideia</a>
+    </div>
+
+    <figure class="cena">
+      <svg viewBox="0 0 1200 560" role="img" aria-label="Ilustração de uma oliveira grande numa aldeia portuguesa, com pessoas de várias idades a cuidar da horta e umas das outras ao nascer do sol.">
+        <rect width="1200" height="560" fill="#f6ecd2"/>
+        <circle cx="965" cy="150" r="78" fill="#e9a820"/>
+        <circle cx="965" cy="150" r="108" fill="none" stroke="#e9a820" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round"/>
+        <path d="M0 330 Q 220 250 470 315 T 1200 300 L1200 560 L0 560 Z" fill="#8fae6b"/>
+        <path d="M0 405 Q 300 340 620 395 T 1200 385 L1200 560 L0 560 Z" fill="#5d8448"/>
+        <path d="M0 480 Q 360 430 760 470 T 1200 465 L1200 560 L0 560 Z" fill="#3f6534"/>
+        <!-- casas da aldeia -->
+        <g>
+          <rect x="70" y="300" width="130" height="95" fill="#fffaf0"/>
+          <path d="M55 302 L135 252 L215 302 Z" fill="#b4502a"/>
+          <rect x="118" y="338" width="34" height="57" fill="#7a4a21"/>
+          <rect x="84" y="322" width="24" height="24" fill="#31556b"/>
+          <rect x="164" y="322" width="24" height="24" fill="#31556b"/>
+          <rect x="250" y="330" width="95" height="70" fill="#fffaf0"/>
+          <path d="M238 332 L297 292 L357 332 Z" fill="#b4502a"/>
+          <rect x="283" y="356" width="28" height="44" fill="#7a4a21"/>
+          <rect x="905" y="330" width="115" height="82" fill="#fffaf0"/>
+          <path d="M890 332 L962 286 L1035 332 Z" fill="#b4502a"/>
+          <rect x="946" y="362" width="32" height="50" fill="#7a4a21"/>
+          <rect x="920" y="348" width="22" height="22" fill="#31556b"/>
+          <rect x="1050" y="365" width="90" height="64" fill="#fffaf0"/>
+          <path d="M1038 367 L1095 328 L1152 367 Z" fill="#b4502a"/>
+          <rect x="1080" y="388" width="26" height="41" fill="#7a4a21"/>
+        </g>
+        <!-- oliveira -->
+        <g>
+          <path d="M585 470 C 575 400 560 350 520 300 M600 470 C 605 395 625 345 675 295 M592 470 C 590 410 592 360 592 300" stroke="#5b3d1e" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <path d="M585 478 C 540 500 500 508 455 512 M600 478 C 645 502 690 510 735 512 M592 482 L592 522" stroke="#5b3d1e" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="470" cy="215" rx="185" ry="105" fill="#2f5d33"/>
+          <ellipse cx="720" cy="205" rx="195" ry="110" fill="#38693c"/>
+          <ellipse cx="595" cy="140" rx="215" ry="105" fill="#43794a"/>
+          <ellipse cx="520" cy="165" rx="120" ry="62" fill="#548c52"/>
+          <ellipse cx="690" cy="150" rx="115" ry="58" fill="#548c52"/>
+          <g fill="#1e4023">
+            <circle cx="455" cy="205" r="9"/><circle cx="545" cy="120" r="9"/><circle cx="640" cy="190" r="9"/>
+            <circle cx="735" cy="130" r="9"/><circle cx="790" cy="225" r="9"/><circle cx="405" cy="255" r="9"/>
+            <circle cx="600" cy="255" r="9"/><circle cx="690" cy="95" r="9"/>
+          </g>
+        </g>
+        <!-- pessoas -->
+        <g stroke-linecap="round">
+          <!-- pessoa mais velha com bengala -->
+          <circle cx="330" cy="440" r="17" fill="#8a5a3b"/>
+          <path d="M330 458 L330 505 M330 472 L305 492 M330 472 L356 488 M330 505 L312 540 M330 505 L348 540" stroke="#31556b" stroke-width="13" fill="none"/>
+          <path d="M358 486 L366 542" stroke="#7a4a21" stroke-width="7"/>
+          <!-- criança -->
+          <circle cx="415" cy="472" r="14" fill="#c98a5e"/>
+          <path d="M415 487 L415 520 M415 498 L394 512 M415 498 L438 508 M415 520 L402 545 M415 520 L430 545" stroke="#b4502a" stroke-width="11" fill="none"/>
+          <!-- pessoa em cadeira de rodas -->
+          <circle cx="775" cy="448" r="17" fill="#6e4630"/>
+          <path d="M775 466 L775 498 M775 478 L748 494 M775 478 L806 492 M775 498 L812 502 L818 528" stroke="#e9a820" stroke-width="13" fill="none"/>
+          <circle cx="768" cy="520" r="27" fill="none" stroke="#243024" stroke-width="8"/>
+          <circle cx="826" cy="532" r="13" fill="none" stroke="#243024" stroke-width="7"/>
+          <!-- pessoa a regar -->
+          <circle cx="885" cy="445" r="17" fill="#a9714b"/>
+          <path d="M885 463 L885 508 M885 476 L856 496 M885 476 L918 492 M885 508 L866 543 M885 508 L904 543" stroke="#2f5d33" stroke-width="13" fill="none"/>
+          <path d="M918 492 L946 505 L940 528 L916 520 Z" fill="#31556b"/>
+          <path d="M946 505 q26 8 30 34" stroke="#7fb3d5" stroke-width="6" fill="none" stroke-dasharray="2 10"/>
+        </g>
+        <!-- horta -->
+        <g fill="#7fb069">
+          <ellipse cx="250" cy="528" rx="42" ry="16"/><ellipse cx="480" cy="538" rx="52" ry="17"/>
+          <ellipse cx="700" cy="540" rx="46" ry="15"/><ellipse cx="985" cy="536" rx="54" ry="17"/>
+        </g>
+        <g fill="#b4502a">
+          <circle cx="462" cy="526" r="8"/><circle cx="492" cy="532" r="8"/><circle cx="972" cy="524" r="8"/><circle cx="1002" cy="530" r="8"/>
+        </g>
+      </svg>
+      <figcaption>Uma árvore com raízes fortes: cada pessoa preparada ajuda a aldeia inteira a crescer.</figcaption>
+    </figure>
+  </div>
+
+  <section id="o-que-e" aria-labelledby="titulo-o-que-e">
+    <div class="wrap">
+      <div class="destaque">
+        <h2 id="titulo-o-que-e">Se a luz e a água falharem hoje à noite, a sua casa está preparada?</h2>
+        <p>O Autocivismo não é um partido nem uma teoria distante. É uma forma prática de viver: cada família aprende a ser autónoma nas <strong>primeiras 72 horas</strong> de uma crise — um apagão, uma cheia, um incêndio perto — e torna-se um apoio para os idosos isolados, as pessoas com deficiência e os vizinhos da aldeia.</p>
+        <p style="margin-bottom:0">Preparar sem medo. Ajudar sem esperar que alguém venha salvar-nos. <strong>Ninguém fica para trás.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-raizes">
+    <div class="wrap">
+      <h2 id="titulo-raizes">As raízes</h2>
+      <p class="intro">O Autocivismo assenta em três raízes simples, que qualquer pessoa consegue entender e praticar.</p>
+      <div class="grelha tres">
+        <article class="cartao">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>A vida</h3>
+          <p>Proteger a vida vem primeiro: água, comida, abrigo, saúde e dignidade para todas as pessoas, sem exceção.</p>
+        </article>
+        <article class="cartao terra">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>A Constituição</h3>
+          <p>Os direitos e deveres de cada cidadão, escritos na Constituição da República Portuguesa, são a base da conduta: liberdade com responsabilidade.</p>
+        </article>
+        <article class="cartao sol">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>O sobrevivencialismo</h3>
+          <p>Saber fazer com as próprias mãos: preparar a casa, guardar o essencial e manter a calma quando as coisas correm mal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-arvore">
+    <div class="wrap">
+      <h2 id="titulo-arvore">A árvore do Autocivismo</h2>
+      <p class="intro">Como uma oliveira, o Autocivismo tem raízes, tronco, ramos e frutos.</p>
+      <div class="grelha">
+        <article class="cartao">
+          <h3>Raízes — os valores</h3>
+          <ul class="simples">
+            <li><strong>Vida:</strong> água, abrigo, comida e saúde.</li>
+            <li><strong>Dignidade:</strong> inclusão plena, sem pânico.</li>
+            <li><strong>Autonomia:</strong> saber fazer com as próprias mãos.</li>
+            <li><strong>Comunidade:</strong> vizinhos que cuidam uns dos outros e da terra.</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <h3>Tronco — a conduta</h3>
+          <ul class="simples">
+            <li>Agir, sem esperar passivamente.</li>
+            <li>Guardar com moderação e sem desperdício.</li>
+            <li>Saber prático acima da teoria.</li>
+            <li>Calma e discrição em família.</li>
+            <li>Quem pode mais, ajuda quem pode menos.</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <h3>Ramos — duas estações</h3>
+          <ul class="simples">
+            <li><strong>Estação da Ordem (paz):</strong> prevenir todos os dias, aprender, limpar terrenos, cultivar.</li>
+            <li><strong>Estação da Tempestade (crise):</strong> responder com calma a apagões, cheias ou incêndios.</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <h3>Frutos — os resultados</h3>
+          <ul class="simples">
+            <li>Famílias protegidas e autónomas.</li>
+            <li>Comunidades onde ninguém fica para trás.</li>
+            <li>Território rural limpo e produtivo.</li>
+            <li>Cidadania livre e resistente.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilares" aria-labelledby="titulo-pilares">
+    <div class="wrap">
+      <h2 id="titulo-pilares">Os 7 pilares práticos</h2>
+      <p class="intro">Preparação real, em casa e na comunidade, sem paranoia. Um pilar de cada vez, ao ritmo de cada família.</p>
+      <div class="grelha">
+        <article class="cartao">
+          <span class="num" aria-hidden="true">0</span>
+          <h3>Mentalidade e calma</h3>
+          <p>Controlar o pânico e pensar com clareza. Ter um plano familiar escrito em papel, para não improvisar no escuro.</p>
+        </article>
+        <article class="cartao">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Água e higiene</h3>
+          <p>Guardar água para beber: cerca de 3 litros por pessoa, por dia. Saber filtrar, ferver e manter a higiene mesmo sem água corrente.</p>
+        </article>
+        <article class="cartao">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Abrigo e temperatura</h3>
+          <p>Roupa por camadas, vedar correntes de ar no inverno e manter a casa fresca no verão, sem depender só da rede elétrica.</p>
+        </article>
+        <article class="cartao">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Fogo e energia</h3>
+          <p>Lanternas e rádio a pilhas ou a dínamo, mais do que uma forma de fazer fogo e limpar os matos antes do verão.</p>
+        </article>
+        <article class="cartao">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Comida e horta</h3>
+          <p>Uma despensa com alimentos habituais, usados e repostos sem desperdício. Sementes da terra e horta local sempre que possível.</p>
+        </article>
+        <article class="cartao">
+          <span class="num" aria-hidden="true">5</span>
+          <h3>Saúde e primeiros socorros</h3>
+          <p>Estojo de primeiros socorros, higiene cuidada e os medicamentos habituais guardados conforme a indicação do médico.</p>
+        </article>
+        <article class="cartao">
+          <span class="num" aria-hidden="true">6</span>
+          <h3>Segurança e comunicação</h3>
+          <p>Saber onde se cortam a água, o gás e a luz. Mochila de saída rápida e um ponto de encontro combinado em família.</p>
+        </article>
+        <article class="cartao terra">
+          <span class="num" aria-hidden="true">♥</span>
+          <h3>Inclusão, sempre</h3>
+          <p>Pessoas idosas, pessoas com deficiência, pessoas que não sabem ler: todos fazem parte. Informação em leitura fácil, com letras grandes e palavras simples.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="desafio" aria-labelledby="titulo-desafio">
+    <div class="wrap">
+      <h2 id="titulo-desafio">Desafio: uma noite sem eletricidade</h2>
+      <p class="intro">Quer descobrir o que falta em casa antes de uma crise a sério? Experimente passar uma noite — por exemplo, das 19h00 às 07h00 — sem usar a eletricidade da rede: prepare o jantar, mantenha a calma em família e anote o que fez falta.</p>
+      <div class="aviso">
+        <p><strong>Segurança primeiro:</strong> nunca desligue frigoríficos com medicamentos, aparelhos médicos ou outros equipamentos essenciais. Se houver dúvidas, faça o desafio apenas com as luzes e os aparelhos não essenciais.</p>
+      </div>
+      <div class="hero-botoes">
+        <button class="btn btn-terra" type="button" data-assunto="Dar a minha opinião">Contar como correu</button>
+        <button class="btn btn-claro" type="button" data-assunto="Quero participar">Quero participar</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-quem">
+    <div class="wrap">
+      <h2 id="titulo-quem">Quem criou o Autocivismo</h2>
+      <p class="intro">O Autocivismo foi criado por <strong>Eduardo Manuel Simões dos Santos</strong>, do Rego da Murta, Alvaiázere. Nasceu da vida real de uma aldeia portuguesa: cuidar de si, da família e dos vizinhos, com os pés na terra e a Constituição como guia.</p>
+      <p class="intro">Não é preciso dinheiro nem experiência para começar. Basta vontade de aprender e de ajudar os vizinhos com serenidade.</p>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="titulo-contacto">
+    <div class="wrap">
+      <h2 id="titulo-contacto">Falar connosco</h2>
+      <p class="intro">Peça informações, entre em contacto, dê a sua opinião ou diga que quer participar. Preencha os campos abaixo — são só quatro passos.</p>
+
+      <form class="form-caixa" id="form-contacto" novalidate>
+        <div class="campo">
+          <label class="titulo" for="nome">1. O seu nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Exemplo: Maria Silva" required>
+        </div>
+
+        <div class="campo">
+          <label class="titulo" for="contacto-pessoal">2. O seu email ou telemóvel</label>
+          <p class="ajuda" id="ajuda-contacto">Para podermos responder-lhe. Escreva um email ou um número de telemóvel.</p>
+          <input type="text" id="contacto-pessoal" name="contacto" autocomplete="email" inputmode="email" aria-describedby="ajuda-contacto" placeholder="Exemplo: maria@email.pt ou 912 345 678" required>
+        </div>
+
+        <fieldset>
+          <legend>3. O que quer fazer?</legend>
+          <p class="ajuda">Escolha uma opção.</p>
+          <div class="escolhas">
+            <label class="choice"><input type="radio" name="assunto" value="Pedir informações" checked> Pedir informações</label>
+            <label class="choice"><input type="radio" name="assunto" value="Contactar"> Contactar</label>
+            <label class="choice"><input type="radio" name="assunto" value="Dar a minha opinião"> Dar a minha opinião</label>
+            <label class="choice"><input type="radio" name="assunto" value="Quero participar"> Quero participar</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label class="titulo" for="mensagem">4. A sua mensagem</label>
+          <p class="ajuda" id="ajuda-mensagem">Escreva com as suas palavras. Não há respostas erradas.</p>
+          <textarea id="mensagem" name="mensagem" aria-describedby="ajuda-mensagem" placeholder="Escreva aqui a sua mensagem…" required></textarea>
+        </div>
+
+        <div class="campo">
+          <label class="consent" for="consentimento">
+            <input type="checkbox" id="consentimento" name="consentimento" required>
+            <span>Autorizo que os meus dados (nome, contacto e mensagem) sejam usados apenas para responder a este pedido.</span>
+          </label>
+        </div>
+
+        <div class="form-botoes">
+          <button class="btn btn-verde" type="submit" id="btn-email">Preparar email para enviar</button>
+          <button class="btn btn-claro" type="button" id="btn-copiar">Copiar o texto</button>
+        </div>
+
+        <p class="estado" id="estado" role="status" aria-live="polite"></p>
+        <p class="nota-form">Ao carregar em “Preparar email para enviar”, abre-se a sua aplicação de email com a mensagem já escrita para <strong>geral@autocivismo.pt</strong>. Depois, só tem de carregar em “Enviar” nessa aplicação. Se preferir, copie o texto e cole-o onde quiser.</p>
+
+        <div class="copia-manual" id="copia-manual" hidden>
+          <label class="titulo" for="texto-copia">Texto pronto a copiar</label>
+          <textarea id="texto-copia" readonly></textarea>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="lema-pe">Autónomo na preparação, civil na conduta: cuidar de si para fortalecer a comunidade e honrar a liberdade.</p>
+    <p><strong>Vida · Autonomia · Comunidade</strong></p>
+    <div class="pe-links">
+      <a href="mailto:geral@autocivismo.pt">geral@autocivismo.pt</a>
+      <a href="https://autocivismo.pt">autocivismo.pt</a>
+      <a href="#contacto">Falar connosco</a>
+    </div>
+    <p>Autocivismo, criado por Eduardo Manuel Simões dos Santos — Rego da Murta, Alvaiázere.</p>
+    <p class="pe-fim">Página em leitura fácil: letras grandes, palavras simples e botões grandes. Ninguém fica para trás.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DESTINO = "geral@autocivismo.pt";
+  var form = document.getElementById("form-contacto");
+  var nome = document.getElementById("nome");
+  var contacto = document.getElementById("contacto-pessoal");
+  var mensagem = document.getElementById("mensagem");
+  var consentimento = document.getElementById("consentimento");
+  var estado = document.getElementById("estado");
+  var copiaManual = document.getElementById("copia-manual");
+  var textoCopia = document.getElementById("texto-copia");
+
+  function assuntoEscolhido(){
+    var marcado = form.querySelector('input[name="assunto"]:checked');
+    return marcado ? marcado.value : "Contactar";
+  }
+
+  function mostrarEstado(texto, tipo){
+    estado.textContent = texto;
+    estado.className = "estado" + (tipo ? " " + tipo : "");
+  }
+
+  function validar(){
+    if (!nome.value.trim()){
+      mostrarEstado("Falta o seu nome. Escreva o nome no passo 1.", "erro");
+      nome.focus();
+      return false;
+    }
+    if (!contacto.value.trim()){
+      mostrarEstado("Falta o seu email ou telemóvel. Escreva-o no passo 2, para podermos responder.", "erro");
+      contacto.focus();
+      return false;
+    }
+    if (!mensagem.value.trim()){
+      mostrarEstado("Falta a sua mensagem. Escreva-a no passo 4.", "erro");
+      mensagem.focus();
+      return false;
+    }
+    if (!consentimento.checked){
+      mostrarEstado("Falta autorizar o uso dos seus dados para responder a este pedido. Marque a caixa antes dos botões.", "erro");
+      consentimento.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function montarTexto(){
+    var assunto = "[Autocivismo] " + assuntoEscolhido() + " — " + nome.value.trim();
+    var corpo = [
+      "Olá,",
+      "",
+      "Nome: " + nome.value.trim(),
+      "Email ou telemóvel: " + contacto.value.trim(),
+      "Assunto: " + assuntoEscolhido(),
+      "",
+      "Mensagem:",
+      mensagem.value.trim(),
+      "",
+      "Autorizo que os meus dados sejam usados apenas para responder a este pedido."
+    ].join("\n");
+    return { assunto: assunto, corpo: corpo };
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!validar()) return;
+    var t = montarTexto();
+    var url = "mailto:" + DESTINO +
+      "?subject=" + encodeURIComponent(t.assunto) +
+      "&body=" + encodeURIComponent(t.corpo);
+    mostrarEstado("A abrir a sua aplicação de email com a mensagem pronta. Lá, carregue em “Enviar”. Obrigado!", "ok");
+    var ligacao = document.createElement("a");
+    ligacao.href = url;
+    document.body.appendChild(ligacao);
+    ligacao.click();
+    ligacao.remove();
+  });
+
+  document.getElementById("btn-copiar").addEventListener("click", function(){
+    if (!validar()) return;
+    var t = montarTexto();
+    var texto = "Para: " + DESTINO + "\nAssunto: " + t.assunto + "\n\n" + t.corpo;
+    function mostrarManual(){
+      copiaManual.hidden = false;
+      textoCopia.value = texto;
+      textoCopia.focus();
+      textoCopia.select();
+      mostrarEstado("O texto está na caixa abaixo, já selecionado. Copie-o e cole-o no seu email.", "ok");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(function(){
+        mostrarEstado("Texto copiado. Cole-o num email para " + DESTINO + ". Obrigado!", "ok");
+      }, mostrarManual);
+    } else {
+      mostrarManual();
+    }
+  });
+
+  var botoesAssunto = document.querySelectorAll("[data-assunto]");
+  Array.prototype.forEach.call(botoesAssunto, function(botao){
+    botao.addEventListener("click", function(){
+      var alvo = botao.getAttribute("data-assunto");
+      var radios = form.querySelectorAll('input[name="assunto"]');
+      Array.prototype.forEach.call(radios, function(radio){
+        radio.checked = (radio.value === alvo);
+      });
+      document.getElementById("contacto").scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(function(){ nome.focus({ preventScroll: true }); }, 600);
+    });
+  });
+})();
+</script>
+</body>
+</html>
